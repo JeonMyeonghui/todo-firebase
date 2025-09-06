@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할일 관리</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 할일 관리</h1>
+        <p>간단하고 안정적인 할일 관리 앱입니다.</p>
+        
+        <div class="input-section">
+            <input type="text" id="todoInput" placeholder="할일을 입력하세요..." maxlength="100">
+            <button id="addBtn">추가</button>
+        </div>
+        
+        <div class="control-section" style="margin-bottom: 20px; text-align: center;">
+            <button onclick="app.toggleAllTodos()" class="control-btn">전체 토글</button>
+            <button onclick="app.clearCompleted()" class="control-btn" style="background: #dc3545;">완료된 것 삭제</button>
+        </div>
+        
+        <div id="todoList">
+            <!-- 할일 목록이 여기에 표시됩니다 -->
+        </div>
+        
+        <div class="stats">
+            <span id="totalCount">총 0개</span> | 
+            <span id="completedCount">완료 0개</span> | 
+            <span id="remainingCount">남은 일 0개</span>
+        </div>
+        
+        <div class="shortcuts">
+            <h4>⌨️ 키보드 단축키</h4>
+            <div>
+                <span><strong>Ctrl + N:</strong> 새 할일 추가</span>
+                <span><strong>Enter:</strong> 할일 저장</span>
+                <span><strong>Escape:</strong> 편집 취소</span>
+                <span><strong>Ctrl + A:</strong> 전체 토글</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
