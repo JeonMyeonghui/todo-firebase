@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>할일 관리</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK는 firebase-config.js에서 모듈로 로드됩니다 -->
 </head>
 <body>
     <div class="container">
@@ -13,12 +14,45 @@
         
         <div class="input-section">
             <input type="text" id="todoInput" placeholder="할일을 입력하세요..." maxlength="100">
+            <select id="prioritySelect">
+                <option value="low">낮음</option>
+                <option value="medium" selected>보통</option>
+                <option value="high">높음</option>
+            </select>
+            <input type="datetime-local" id="dueDateInput" placeholder="마감일">
             <button id="addBtn">추가</button>
+        </div>
+        
+        <div id="loading" style="display: none; text-align: center; padding: 20px; color: #666;">
+            로딩 중...
+        </div>
+        
+        <div id="connectionStatus" style="text-align: center; padding: 10px; margin-bottom: 20px; border-radius: 5px; display: none;">
+            <span id="statusText">Firebase 연결 중...</span>
         </div>
         
         <div class="control-section" style="margin-bottom: 20px; text-align: center;">
             <button onclick="app.toggleAllTodos()" class="control-btn">전체 토글</button>
             <button onclick="app.clearCompleted()" class="control-btn" style="background: #dc3545;">완료된 것 삭제</button>
+        </div>
+        
+        <div class="filter-section" style="margin-bottom: 20px; text-align: center;">
+            <select id="sortSelect" onchange="app.sortTodos()">
+                <option value="createdAt-desc">최신순</option>
+                <option value="createdAt-asc">오래된순</option>
+                <option value="dueDate-asc">마감일순</option>
+                <option value="dueDate-desc">마감일 역순</option>
+                <option value="priority-desc">우선순위 높음순</option>
+                <option value="priority-asc">우선순위 낮음순</option>
+            </select>
+            <select id="filterSelect" onchange="app.filterTodos()">
+                <option value="all">전체</option>
+                <option value="pending">미완료</option>
+                <option value="completed">완료됨</option>
+                <option value="overdue">마감 지남</option>
+                <option value="due-today">오늘 마감</option>
+                <option value="due-tomorrow">내일 마감</option>
+            </select>
         </div>
         
         <div id="todoList">
@@ -42,6 +76,8 @@
         </div>
     </div>
 
+    <!-- Firebase 설정 및 앱 스크립트 -->
+    <script type="module" src="firebase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

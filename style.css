@@ -22,6 +22,21 @@ body {
     border: 1px solid #ddd;
     border-radius: 5px;
 }
+#prioritySelect {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    min-width: 80px;
+}
+#dueDateInput {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    min-width: 180px;
+    font-size: 14px;
+}
 #addBtn {
     padding: 10px 20px;
     background: #007bff;
@@ -34,14 +49,14 @@ body {
     background: #0056b3;
 }
 .todo-item {
-    padding: 10px;
+    padding: 15px;
     border: 1px solid #ddd;
-    margin: 5px 0;
-    border-radius: 5px;
+    margin: 8px 0;
+    border-radius: 8px;
     background: #f9f9f9;
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 15px;
     transition: all 0.3s ease;
 }
 .todo-item:hover {
@@ -53,12 +68,31 @@ body {
     opacity: 0.6;
     text-decoration: line-through;
 }
-.todo-text {
+.todo-content {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.todo-text {
     cursor: pointer;
     padding: 5px;
     border-radius: 3px;
     transition: background 0.2s ease;
+}
+
+.todo-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #666;
+}
+
+.todo-title {
+    font-weight: 500;
+    font-size: 16px;
 }
 .todo-text:hover {
     background: rgba(0,123,255,0.1);
@@ -79,12 +113,13 @@ body {
     gap: 5px;
     margin-left: auto;
 }
-.edit-btn, .delete-btn {
+.edit-btn, .delete-btn, .duplicate-btn {
     border: none;
     padding: 5px 10px;
     border-radius: 3px;
     cursor: pointer;
     font-size: 12px;
+    transition: background 0.2s ease;
 }
 .edit-btn {
     background: #ffc107;
@@ -93,6 +128,15 @@ body {
 .edit-btn:hover {
     background: #e0a800;
 }
+.duplicate-btn {
+    background: #6f42c1;
+    color: white;
+}
+
+.duplicate-btn:hover {
+    background: #5a32a3;
+}
+
 .delete-btn {
     background: #dc3545;
     color: white;
@@ -129,6 +173,30 @@ body {
     cursor: pointer;
     margin: 0 5px;
 }
+
+.filter-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.filter-section select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    margin: 0 5px;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+.filter-section select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
 .shortcuts {
     margin-top: 20px;
     padding: 15px;
@@ -145,5 +213,68 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5px;
+}
+
+/* 우선순위 스타일 */
+.priority-high {
+    border-left: 4px solid #dc3545;
+}
+
+.priority-medium {
+    border-left: 4px solid #ffc107;
+}
+
+.priority-low {
+    border-left: 4px solid #28a745;
+}
+
+.priority-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #e9ecef;
+    color: #495057;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.priority-high .priority-badge {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.priority-medium .priority-badge {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.priority-low .priority-badge {
+    background: #d4edda;
+    color: #155724;
+}
+
+.created-at {
+    color: #6c757d;
+    font-size: 11px;
+    font-style: italic;
+}
+
+.due-date {
+    color: #007bff;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e3f2fd;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+.due-date.overdue {
+    color: #dc3545;
+    background: #f8d7da;
+}
+
+.todo-title {
+    flex: 1;
 }
 
